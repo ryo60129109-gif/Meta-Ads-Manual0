@@ -1,0 +1,244 @@
+import React from 'react';
+import { 
+  AlertCircle, 
+  BookOpen, 
+  MessageCircle, 
+  Database, 
+  CalendarDays,
+  FileText,
+  LayoutTemplate,
+  CreditCard,
+  PenTool,
+  UserPlus,
+  Smartphone,
+  MapPin,
+  FormInput,
+  CheckCircle2,
+  ArrowDown,
+  Megaphone,
+  Rocket,
+  ExternalLink,
+  Youtube
+} from 'lucide-react';
+
+const App = () => {
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-blue-100">
+      {/* Header */}
+      <header className="bg-white border-b border-slate-200">
+        <div className="max-w-4xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex items-center justify-between">
+          <div>
+            <h1 className="font-bold tracking-tight flex flex-col gap-1 sm:gap-2">
+              <span className="text-2xl sm:text-3xl text-blue-600 font-extrabold drop-shadow-sm">MBJ集客プロパートナー</span>
+              <span className="text-xl sm:text-2xl text-slate-800">サービスご利用手順</span>
+            </h1>
+            <p className="text-sm text-slate-500 mt-2">
+              広告代行サービスの基本的な手順と納期のご案内
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-12">
+        
+        {/* Section 1: 事前の案内と注意点 */}
+        <section>
+          <div className="flex items-center gap-2 mb-6">
+            <AlertCircle className="w-6 h-6 text-blue-600" />
+            <h2 className="text-2xl font-bold text-slate-900">事前の案内と注意点</h2>
+          </div>
+          <p className="text-slate-600 mb-6">スムーズな進行のために、以下の点をご確認ください。</p>
+          
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-100 flex gap-4 items-start">
+              <div className="bg-blue-50 p-3 rounded-lg shrink-0">
+                <BookOpen className="w-6 h-6 text-blue-600" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 mb-1">各種手順の確認</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  下記、手順を記載しておりますので、作業前、次の作業する内容を必ずご確認ください。
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-100 flex gap-4 items-start">
+              <div className="bg-green-50 p-3 rounded-lg shrink-0">
+                <MessageCircle className="w-6 h-6 text-green-600" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 mb-1">ご不明点は専用LINEへ</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  手順についてわからないことがあれば、「MBJ集客プロパートナー公式LINE」よりお気軽にお問い合わせください。
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-100 flex gap-4 items-start">
+              <div className="bg-purple-50 p-3 rounded-lg shrink-0">
+                <Database className="w-6 h-6 text-purple-600" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 mb-1">データが揃った方から開始</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  フォーム提出が行われ、必要なデータが全て出揃った方から順番に制作作業に入ります。
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-100 flex gap-4 items-start">
+              <div className="bg-orange-50 p-3 rounded-lg shrink-0">
+                <CalendarDays className="w-6 h-6 text-orange-600" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 mb-1">納期の変動について</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  提出時期が多く重なった場合、ごく稀に納期が遅れる場合がございます。あらかじめご了承ください。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: 9つのステップ */}
+        <section>
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">お申し込み〜運用開始までの手順</h2>
+            <p className="text-slate-600">お申し込みから運用開始までの「9つのステップ」を順番に進めてください。</p>
+          </div>
+
+          <div className="relative max-w-2xl mx-auto">
+            {/* 縦線 */}
+            <div className="absolute left-8 top-8 bottom-8 w-0.5 bg-blue-100 hidden md:block"></div>
+
+            <div className="space-y-6 relative">
+              {steps.map((step, index) => (
+                <div key={index} className="flex flex-col md:flex-row gap-4 items-start group">
+                  {/* 番号とアイコン */}
+                  <div className="flex items-center md:flex-col gap-4 md:gap-0 z-10 shrink-0">
+                    <div className={`w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-sm transition-colors ${step.color}`}>
+                      <step.icon className="w-7 h-7 text-white" />
+                    </div>
+                    {index !== steps.length - 1 && (
+                       <ArrowDown className="w-5 h-5 text-slate-300 md:hidden my-2 mx-auto" />
+                    )}
+                  </div>
+                  
+                  {/* コンテンツ */}
+                  <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-100 flex-1 hover:shadow-md transition-shadow">
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="text-xl font-bold text-slate-300 font-mono">STEP {index + 1}</span>
+                      <h3 className="text-lg font-bold text-slate-900">{step.title}</h3>
+                    </div>
+                    <p className="text-slate-600 leading-relaxed">
+                      {step.desc}
+                    </p>
+                    {step.link && (
+                      <div className="mt-4">
+                        <a 
+                          href={step.link} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-2 text-white font-bold py-2.5 px-5 rounded-lg transition-colors shadow-sm ${
+                            step.linkType === 'youtube' ? 'bg-red-600 hover:bg-red-700' :
+                            step.linkType === 'line' ? 'bg-[#06C755] hover:bg-[#05b34c]' :
+                            'bg-blue-600 hover:bg-blue-700'
+                          }`}
+                        >
+                          {step.linkType === 'youtube' ? (
+                            <Youtube className="w-5 h-5" />
+                          ) : (
+                            <ExternalLink className="w-4 h-4" />
+                          )}
+                          {step.linkText || 'リンクを開く'}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-400 py-8 text-center mt-12">
+        <p className="text-sm">© {new Date().getFullYear()} 広告代行サービス手順案内</p>
+      </footer>
+    </div>
+  );
+};
+
+// ステップのデータ
+const steps = [
+  {
+    title: "お申し込み・決済",
+    desc: "お申し込みと決済をお願いします。",
+    icon: CreditCard,
+    color: "bg-slate-400"
+  },
+  {
+    title: "契約書約款へサイン",
+    desc: "書き方をご確認の上、契約書へのサインをお願いします。",
+    icon: PenTool,
+    color: "bg-slate-500"
+  },
+  {
+    title: "公式LINE友達追加",
+    desc: "サポート、連絡ツールとして「MBJ集客プロパートナー公式LINE」を友達追加してください。",
+    icon: UserPlus,
+    color: "bg-green-500",
+    link: "https://lin.ee/yXIhuJG",
+    linkType: "line",
+    linkText: "友達追加はこちら"
+  },
+  {
+    title: "自院公式LINE作成",
+    desc: "ご自身の整体院予約連絡ツールとして登録をおすすめします。",
+    icon: Smartphone,
+    color: "bg-green-600",
+    link: "https://www.youtube.com/watch?v=6UGJlUdOujk",
+    linkType: "youtube",
+    linkText: "作成方法の動画を見る"
+  },
+  {
+    title: "Googleマップ登録",
+    desc: "自院のGoogleマップ登録を行ってください。",
+    icon: MapPin,
+    color: "bg-red-500"
+  },
+  {
+    title: "HP作成フォーム入力",
+    desc: "ホームページ作成に必要な情報を入力してください。データが揃い次第制作開始となります。",
+    icon: FormInput,
+    color: "bg-blue-500",
+    link: "https://docs.google.com/forms/d/1paNkegSwBcLr6ny-tluBIFj9UlvCGP73zneqZtia9Us/edit",
+    linkType: "form",
+    linkText: "フォームを開く"
+  },
+  {
+    title: "Google広告アカウント開設",
+    desc: "広告配信を行うためのGoogle広告アカウントの開設・設定を行ってください。",
+    icon: Megaphone,
+    color: "bg-yellow-500",
+    link: "https://youtu.be/cOrX0I2Z3x0",
+    linkType: "youtube",
+    linkText: "作成方法の動画を見る"
+  },
+  {
+    title: "納品",
+    desc: "すべての準備が整い、制作物が完成次第、納品となります。",
+    icon: CheckCircle2,
+    color: "bg-blue-600"
+  },
+  {
+    title: "運用開始",
+    desc: "クレジットカードの登録など、最終的な準備が完了してから約1週間程度で広告の運用が開始されます。",
+    icon: Rocket,
+    color: "bg-indigo-600"
+  }
+];
+
+export default App;
